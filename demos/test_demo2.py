@@ -1,6 +1,6 @@
 import pytest
 
-from Demo2 import binary_search
+from Demo2 import binary_search, filter_even_numbers
 
 
 @pytest.mark.parametrize(
@@ -19,3 +19,16 @@ from Demo2 import binary_search
 )
 def test_binary_search(values, target, expected):
     assert binary_search(values, target) == expected
+
+
+@pytest.mark.parametrize(
+    ("numbers", "expected"),
+    [
+        ([1, 2, 3, 4, 5], [2, 4]),
+        ([1, 3, 5], []),
+        ([], []),
+        ([-4, -3, 0, 2], [-4, 0, 2]),
+    ],
+)
+def test_filter_even_numbers(numbers, expected):
+    assert filter_even_numbers(numbers) == expected
